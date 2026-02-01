@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <title>अजय & वैशाली विवाह</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+</head>
+<body>
+
+<!-- Particles Background -->
+<div id="particles-js"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Toggle Button -->
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- Hero Section -->
+<section class="hero" data-aos="fade-down" data-aos-duration="1500">
+  <div class="hero-bg"></div>
+  <h1 data-aos="zoom-in" data-aos-duration="1500">अजय & वैशाली</h1>
+  <p data-aos="fade-up" data-aos-delay="300">विवाह करत आहेत</p>
+  <h2 data-aos="fade-up" data-aos-delay="500">२२ फेब्रुवारी २०२६</h2>
+  <p data-aos="fade-up" data-aos-delay="700">बेलगाव, उपजिल्हा गेवराई, बीड</p>
+</section>
+
+<!-- Countdown -->
+<section class="countdown" data-aos="fade-up" data-aos-duration="1500">
+  <h2>आपल्या खास दिवसापर्यंतची उलटण्याची वेळ</h2>
+  <div class="timer">
+    <div><span id="days">00</span> दिवस</div>
+    <div><span id="hours">00</span> तास</div>
+    <div><span id="minutes">00</span> मिनिटे</div>
+    <div><span id="seconds">00</span> सेकंद</div>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="section" data-aos="fade-right" data-aos-duration="1500">
+  <h2>आमची प्रेमकथा</h2>
+  <p data-aos="fade-left" data-aos-duration="1500">
+    सर्वांच्या आशिर्वादांनी, देवदेवतांच्या साक्षीने, आमच्या प्रेमाची ही यात्रा विवाह बंधनात रुपांतरित होत आहे.
+  </p>
+</section>
+
+<!-- Gallery -->
+<section class="section" data-aos="fade-left" data-aos-duration="1500">
+  <h2>आमच्या आठवणी</h2>
+  <div class="gallery">
+    <img src="images/pic1.jpeg" onclick="openImg(this.src)" data-aos="zoom-in" data-aos-delay="100">
+    <img src="images/pic2.jpeg" onclick="openImg(this.src)" data-aos="zoom-in" data-aos-delay="300">
+    <img src="images/pic3.jpeg" onclick="openImg(this.src)" data-aos="zoom-in" data-aos-delay="500">
+  </div>
+</section>
+
+<!-- Image Popup -->
+<div id="popup" onclick="closeImg()">
+  <img id="popupImg">
+</div>
+
+<!-- Venue -->
+<section class="section" data-aos="fade-up" data-aos-duration="1500">
+  <h2>स्थळ आणि लोकेशन</h2>
+  <p>बेलगाव, जिल्हा बीड गेवराई</p>
+  <a class="btn" href="https://www.google.com/maps/place/Belgaon,+Maharashtra" target="_blank">नकाशात उघडा</a>
+</section>
+
+<!-- RSVP -->
+<section class="section" data-aos="fade-up" data-aos-duration="1500">
+  <h2>आरएसव्हीपी</h2>
+  <a class="btn" href="https://wa.me/917410787369?text=मी%20विवाहाला%20हजर%20होईन">
+    आपली उपस्थिती निश्चित करा
+  </a>
+</section>
+
+<footer>
+  आमच्या खास दिवसासाठी ❤️ सह बनवले
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 1300, once: true });
+
+  // Particles JS config
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 80 },
+      "color": { "value": "#ffffff" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.7 },
+      "size": { "value": 3 },
+      "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+      "move": { "enable": true, "speed": 2 }
+    }
+  });
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-element");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = (5 + Math.random() * 3) + "s"; // 5-8 seconds
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 400);
+</script>
+
+</body>
+</html>
